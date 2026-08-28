@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Reference material — a screen recording of a third-party site, kept for
+# pacing/interaction study only. Not ours to publish.
+screenrecording example.mp4
+
+# Editors
+.vscode/
+.idea/
+*.swp

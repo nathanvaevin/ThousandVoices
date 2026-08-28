@@ -1,0 +1,99 @@
+/* ==========================================================================
+   1000 Voices — Design Tokens
+   Palette: "Hearth & Ash"
+   The governing rule: no bright pixel exists on this site until the visitor
+   makes one. Chapters 1–3 stay inside a narrow, dim luminance band; the
+   Chapter 4 bloom is the brightest frame in the sequence, by a wide margin.
+   ========================================================================== */
+
+:root {
+  /* --- Grounds — warm-dark, never neutral black -------------------------- */
+  --deep:        #140D0A;  /* umber-biased near-black; reads warm beside #000 */
+  --ground:      #1F1512;  /* the base night — every chapter sits on this     */
+  --lift:        #2E1F19;  /* what the ember reveals as it brightens the room */
+
+  /* --- The heat ramp — a blackbody curve, not arbitrary oranges ---------- */
+  --coal:        #7A2E12;  /* barely alive                                   */
+  --ember:       #C4471B;
+  --flame:       #E8752B;
+  --amber:       #F2A33C;
+  --gold:        #FFD08A;  /* hottest                                        */
+  --bloom:       #FFF3E0;  /* the over-exposure white — never pure #FFF      */
+
+  /* --- The ash pole — the only cool thing on the site -------------------- */
+  --ash-pale:    #C9C3BD;
+  --ash:         #8A857F;
+  --ash-cool:    #5C5F63;  /* faintly blue; exists to make the ember read hot */
+
+  /* --- Type on dark ------------------------------------------------------ */
+  --text:        #F4EBE1;  /* warm off-white; pure #FFF vibrates on warm dark */
+  --dim:         #A8998C;  /* body copy — 6.6:1 on --ground, comfortably AA   */
+  --label:       #9A8578;  /* small tracked caps — 5.2:1, AA                  */
+  --faint:       #6B5D54;  /* chapter numerals only. Decorative, never small. */
+
+  --line:        rgba(244, 235, 225, 0.10);
+  --line-soft:   rgba(244, 235, 225, 0.055);
+
+  /* --- Typography -------------------------------------------------------- */
+  /* Roman narrates. Italic feels. Grotesque instructs. */
+  --serif: "Newsreader", "TeX Gyre Pagella", Palatino, "Palatino Linotype",
+           Georgia, "Times New Roman", serif;
+  --sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: clamp(0.82rem, 0.78rem + 0.18vw, 0.92rem);
+  --step-0:  clamp(1.02rem, 0.94rem + 0.34vw, 1.16rem);
+  --step-1:  clamp(1.22rem, 1.08rem + 0.6vw,  1.5rem);
+  --step-2:  clamp(1.55rem, 1.28rem + 1.2vw,  2.2rem);
+  --step-3:  clamp(2rem,    1.5rem + 2.3vw,   3.2rem);
+  --step-4:  clamp(2.6rem,  1.6rem + 4.4vw,   4.6rem);
+
+  /* Chapter headlines (1–5) and the Chapter 6 question, the largest text
+     anywhere in the build. */
+  --headline:  clamp(2.4rem, 1.2rem + 5.2vw, 5.5rem);
+  --question:  clamp(3rem,   1.1rem + 8.2vw, 8.5rem);
+
+  /* --- Motion ------------------------------------------------------------ */
+  /* Slow in, decisive out. Arrivals are gentle; departures have conviction. */
+
+  /* Things coming into being. Heavy slow start, confident settle. */
+  --ease-wake:   cubic-bezier(0.70, 0.00, 0.20, 1.00);
+  /* Mass coming to rest. The workhorse for chapter arrivals. */
+  --ease-settle: cubic-bezier(0.16, 1.00, 0.30, 1.00);
+  /* Pure acceleration. Maps ember charge to visible light. */
+  --ease-ignite: cubic-bezier(0.70, 0.00, 0.84, 0.00);
+
+  --t-word:      700ms;   /* one word fading up from --coal to --text        */
+  --t-stagger:    90ms;   /* between words                                   */
+  --t-body:      700ms;
+  --t-numeral:   600ms;
+  --t-afford:    800ms;
+  --t-exit:      600ms;   /* everything leaves faster than it arrives        */
+  --t-chapter:  1000ms;   /* one gesture, one chapter, locked               */
+
+  --d-body:      450ms;   /* body copy enters after the headline            */
+  --d-numeral:  1200ms;
+  --d-afford:   2600ms;   /* never show the affordance until they've read   */
+
+  /* --- Layout ------------------------------------------------------------ */
+  --measure: 34ch;
+  --measure-wide: 62ch;
+  --gut: clamp(1.25rem, 4vw, 2.5rem);
+  --site-max: 72rem;
+  --z-scene: 1;
+  --z-grade: 2;
+  --z-copy: 3;
+  --z-chrome: 4;
+  --z-bloom: 5;
+  --z-nav: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-word: 400ms;
+    --t-stagger: 0ms;
+    --t-chapter: 400ms;
+    --d-body: 120ms;
+    --d-numeral: 240ms;
+    --d-afford: 900ms;
+  }
+}

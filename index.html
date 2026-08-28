@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1000 Voices</title>
+<meta name="description" content="A creation myth in six breaths. 1000 Voices asks what it means to be human — and lets you bring the fire back yourself.">
+<meta name="theme-color" content="#1F1512">
+
+<meta property="og:title" content="1000 Voices">
+<meta property="og:description" content="A creation myth in six breaths. What does it mean to be human?">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300;1,6..72,400&family=Archivo:wght@400;500;600&display=swap">
+
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/sequence.css">
+<link rel="stylesheet" href="styles/site.css">
+</head>
+
+<body>
+
+<a class="skip-link sys" href="#site" data-skip-sequence>Skip the opening sequence</a>
+
+<!-- ======================================================================
+     THE SEQUENCE — six breaths
+     A creation myth: a fire, its ashes, the ember still alive underneath,
+     the visitor's own breath bringing it back, the gathering it draws
+     people to, and the question it all exists to ask.
+     ====================================================================== -->
+<div id="sequence">
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="grade" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <div class="chapters">
+
+    <!-- 1 — The Fire -->
+    <section class="chapter" id="ch1" style="--copy-top: 30vh" aria-label="Chapter one, the fire">
+      <div class="chapter__copy">
+        <h1 class="chapter__headline" data-words>There once was a fire.</h1>
+      </div>
+    </section>
+
+    <!-- 2 — The Ashes -->
+    <section class="chapter" id="ch2" style="--copy-top: 30vh" aria-label="Chapter two, the ashes">
+      <div class="chapter__copy">
+        <h2 class="chapter__headline" data-words>And for some of us, it seems like there are only ashes now.</h2>
+      </div>
+    </section>
+
+    <!-- 3 — The Ember -->
+    <section class="chapter" id="ch3" style="--copy-top: 28vh" aria-label="Chapter three, the ember">
+      <div class="chapter__copy">
+        <h2 class="chapter__headline chapter__headline--italic" data-words>But when we dig deep, we&rsquo;ll find one beautiful ember.</h2>
+      </div>
+    </section>
+
+    <!-- 4 — The Blow · the hinge -->
+    <section class="chapter chapter--hinge" id="ch4" style="--copy-top: 17vh; --copy-top-short: 12vh" aria-label="Chapter four, the blow">
+      <div class="chapter__copy">
+        <h2 class="chapter__headline" data-words>It will grow bigger when we fan it.</h2>
+        <p class="chapter__body fade-block">Blow on it.</p>
+      </div>
+    </section>
+
+    <!-- 5 — The Gathering -->
+    <section class="chapter" id="ch5" style="--copy-top: 24vh" aria-label="Chapter five, the gathering">
+      <div class="chapter__copy">
+        <h2 class="chapter__headline" data-words>Created around the ideas of Humanity, Love and Beauty.</h2>
+        <p class="chapter__body chapter__body--stacked fade-block">
+          <span>1000 Voices reflects the right to feel, to choose, to belong, to love, and to remain human under pressure.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 6 — The Question -->
+    <section class="chapter chapter--question" id="ch6" style="--copy-top: 30vh" aria-label="Chapter six, the question">
+      <div class="chapter__copy">
+        <h2 class="chapter__headline chapter__headline--italic" data-words>So &mdash; what does it mean to be human?</h2>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- The hinge interaction lives above the chapters and below the bloom. -->
+  <div class="hinge" id="hinge">
+    <div id="hinge-target" role="button" tabindex="-1" aria-label="Hold to blow on the ember"></div>
+    <div id="breath-ring" aria-hidden="true"></div>
+    <div class="hinge__instr" id="hinge-instr">
+      <span class="sys" id="hinge-instr-text">Hold to blow</span>
+      <span class="sys sys--faint keys-only">or hold space</span>
+      <button class="sys" id="mic-invite" type="button">Or actually blow &rsaquo;</button>
+      <span class="sys sys--faint" id="hinge-hint" hidden></span>
+    </div>
+  </div>
+
+  <div id="bloom" aria-hidden="true"></div>
+
+  <!-- Chrome: the affordance, then the chapter numeral. Both absent during
+       Chapter 4 — the frame holds the ember, the copy, and nothing else. -->
+  <div class="seq-chrome">
+    <div class="seq-afford" id="seq-afford">
+      <span class="drag-hint">
+        <svg viewBox="0 0 13 20" aria-hidden="true" fill="none">
+          <g class="hint-arrow" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 15.5V4.5"></path>
+            <path d="M2.6 8.4 6.5 4.5l3.9 3.9"></path>
+          </g>
+          <circle cx="6.5" cy="18.4" r="1.1" fill="currentColor" opacity=".45"></circle>
+        </svg>
+        <span class="sys">Scroll to continue</span>
+      </span>
+    </div>
+    <div class="seq-numeral" id="seq-numeral">1</div>
+  </div>
+
+  <button class="sound-toggle sys" id="sound-toggle" type="button" aria-label="Toggle sound">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="sound-label">Sound off</span>
+  </button>
+
+  <!-- The handoff. The first time the visitor sees the name is here, after
+       the myth — never before it. -->
+  <div id="handoff">
+    <p class="handoff__line" id="handoff-line" data-words>Sitting around the fire&hellip;</p>
+    <p class="handoff__mark">1000 Voices</p>
+  </div>
+
+</div>
+
+
+<!-- ======================================================================
+     THE MAIN SITE
+     Standard UI appears here for the first time.
+     ====================================================================== -->
+<main id="site" hidden>
+
+  <nav class="nav">
+    <a class="nav__mark" href="#site">
+      <span class="ember-dot" aria-hidden="true"></span>
+      1000 Voices
+    </a>
+    <div class="nav__links">
+      <a href="#about">The project</a>
+      <a href="#films">Voice Films</a>
+      <a href="#mission">Mission</a>
+      <a href="#people">People</a>
+      <a class="nav__cta" href="#be-interviewed">Be interviewed</a>
+    </div>
+  </nav>
+
+  <!-- 1 · Introduction video -->
+  <section class="section" id="intro">
+    <div class="section__inner">
+      <div class="section__head reveal">
+        <span class="sys">The introduction</span>
+        <h2>We went looking for an answer, and found <em>a thousand of them.</em></h2>
+        <hr class="section__rule">
+      </div>
+
+      <div class="intro-video reveal" id="intro-video" data-reveal-delay="120">
+        <video playsinline muted loop preload="none" poster=""></video>
+        <div class="intro-video__placeholder" id="intro-placeholder">
+          <span class="sys">Introduction film</span>
+          <p>60&ndash;90 seconds, founder or montage. Drop the file at <strong>assets/video/introduction.mp4</strong> and set it as the <em>src</em> on this video element &mdash; autoplay-on-scroll and the sound control are already wired.</p>
+        </div>
+        <button class="intro-video__sound" id="intro-sound" type="button">
+          <span class="sys">Sound off</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Information -->
+  <section class="section" id="about">
+    <div class="section__inner">
+      <div class="section__head reveal">
+        <span class="sys">The project</span>
+        <h2>One question, asked carefully, a thousand times.</h2>
+        <hr class="section__rule">
+      </div>
+
+      <div class="prose reveal" data-reveal-delay="100">
+        <p><strong>1000 Voices is a documentary project built around a single question:</strong> what does it mean to be human? We ask it of a thousand people, in as many places and circumstances as we can reach, and we publish what they say without flattening it into a thesis.</p>
+        <p>The method matters as much as the question. We listen first &mdash; long before a camera is running &mdash; and we design each conversation around the person in front of us rather than a fixed interview script. What comes back is not a survey. It is a thousand separate answers that only make sense held together.</p>
+      </div>
+
+      <div class="method reveal" style="margin-top: clamp(2.5rem, 6vw, 4rem)" data-reveal-delay="180">
+        <div class="method__item">
+          <span class="sys">First &mdash; listen</span>
+          <h3>Before the camera</h3>
+          <p>Every interview begins as a conversation with nothing recording. We find the question that actually belongs to this person, rather than arriving with one already written.</p>
+        </div>
+        <div class="method__item">
+          <span class="sys">Then &mdash; make</span>
+          <h3>The Voice Film</h3>
+          <p>Each conversation becomes a short film in the subject&rsquo;s own words and their own language. No narrator, no framing device, no interpretation laid over the top.</p>
+        </div>
+        <div class="method__item">
+          <span class="sys">Then &mdash; give</span>
+          <h3>The gift</h3>
+          <p>Every participant receives their own film and their chapter of the book. The record belongs to them first, and to the project second.</p>
+        </div>
+      </div>
+
+      <div class="films-note reveal" data-reveal-delay="240">
+        <strong style="color: var(--text); font-weight: 400;">Editor&rsquo;s note:</strong>
+        This section paraphrases the Vision and Human Foundation sections of the Business Plan, which was not supplied with the build brief. Replace the three cards and the two paragraphs above with the real copy before launch.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Interview library -->
+  <section class="section" id="films">
+    <div class="section__inner">
+      <div class="section__head reveal">
+        <span class="sys">The library</span>
+        <h2>Voice Films</h2>
+        <hr class="section__rule">
+        <p style="color: var(--dim)">Every published conversation, in full. Filterable by country and by theme once the library grows.</p>
+      </div>
+
+      <div class="films reveal" data-reveal-delay="120">
+        <a class="film" href="#films"><span class="film__frame"><span class="film__pending sys sys--faint">Awaiting first film</span></span><span class="film__meta"><span class="film__name">Voice 001</span><span class="film__where sys">Unpublished</span></span></a>
+        <a class="film" href="#films"><span class="film__frame"><span class="film__pending sys sys--faint">Awaiting first film</span></span><span class="film__meta"><span class="film__name">Voice 002</span><span class="film__where sys">Unpublished</span></span></a>
+        <a class="film" href="#films"><span class="film__frame"><span class="film__pending sys sys--faint">Awaiting first film</span></span><span class="film__meta"><span class="film__name">Voice 003</span><span class="film__where sys">Unpublished</span></span></a>
+        <a class="film" href="#films"><span class="film__frame"><span class="film__pending sys sys--faint">Awaiting first film</span></span><span class="film__meta"><span class="film__name">Voice 004</span><span class="film__where sys">Unpublished</span></span></a>
+      </div>
+
+      <div class="films-note reveal" data-reveal-delay="200">
+        <strong style="color: var(--text); font-weight: 400;">Editor&rsquo;s note:</strong>
+        Placeholder cards. The grid, hover states and responsive behaviour are real; the content is not. Populate from the interview library once the first Voice Films are published, and add the country/theme filter at that point rather than before &mdash; a filter over four items is worse than no filter.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The mission -->
+  <section class="section" id="mission">
+    <div class="section__inner">
+      <div class="section__head reveal">
+        <span class="sys">The mission</span>
+        <h2>Why we are doing this at all.</h2>
+        <hr class="section__rule">
+      </div>
+
+      <div class="mission">
+        <div class="prose reveal" data-reveal-delay="100">
+          <p>1000 Voices exists because the question underneath every argument we are currently having is one almost nobody is being asked directly.</p>
+          <p>The project reflects the right to feel, to choose, to belong, to love, and to remain human under pressure &mdash; and it began with people living under exactly that pressure.</p>
+        </div>
+        <div class="reveal" data-reveal-delay="200">
+          <p class="pull">Created around the ideas of Humanity, Love and Beauty.</p>
+        </div>
+      </div>
+
+      <div class="films-note reveal" data-reveal-delay="260">
+        <strong style="color: var(--text); font-weight: 400;">Editor&rsquo;s note:</strong>
+        The Human Foundation content and the Ukrainian thread belong here, drawn from the main business plan. I have deliberately not written that material &mdash; it concerns real people and real circumstances, and inventing a version of it to fill the space would be worse than leaving the space visible.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · The people -->
+  <section class="section" id="people">
+    <div class="section__inner">
+      <div class="section__head reveal">
+        <span class="sys">The people</span>
+        <h2>Who is asking.</h2>
+        <hr class="section__rule">
+      </div>
+
+      <div class="people reveal" data-reveal-delay="100">
+        <div class="person">
+          <span class="person__name">Vaevin</span>
+          <span class="person__role sys">Founder</span>
+          <p>Biography to come &mdash; brief and human, not corporate.</p>
+        </div>
+        <div class="person">
+          <span class="person__name">Aryan</span>
+          <span class="person__role sys">Collaborator</span>
+          <p>Biography to come.</p>
+        </div>
+        <div class="person">
+          <span class="person__name">The interviewees</span>
+          <span class="person__role sys">A thousand of them, eventually</span>
+          <p>The people who actually answer the question. Everyone else here is scaffolding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CTA footer -->
+  <footer class="cta" id="be-interviewed">
+    <div class="cta__inner">
+      <div class="cta__lead reveal">
+        <h2>Come and sit <em>by the fire.</em></h2>
+      </div>
+
+      <div class="cta__grid">
+        <div class="cta__block reveal" data-reveal-delay="80">
+          <span class="sys">Be interviewed</span>
+          <p>If the question is yours too, we would like to hear how you answer it. Interviews happen anywhere we can get to.</p>
+          <a class="btn btn--solid" href="mailto:hello@1000voices.example?subject=I%27d%20like%20to%20be%20interviewed">Tell us your story</a>
+        </div>
+
+        <div class="cta__block reveal" data-reveal-delay="160">
+          <span class="sys">Follow</span>
+          <p>New Voice Films land first on YouTube, with shorter cuts on Instagram and TikTok.</p>
+          <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+            <a class="btn" href="#" rel="noopener">YouTube</a>
+            <a class="btn" href="#" rel="noopener">Instagram</a>
+            <a class="btn" href="#" rel="noopener">TikTok</a>
+          </div>
+        </div>
+
+        <div class="cta__block reveal" data-reveal-delay="240">
+          <span class="sys">Newsletter</span>
+          <p>One note per published film. Nothing else.</p>
+          <form class="newsletter" id="newsletter" novalidate>
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <button class="btn" type="submit">Join</button>
+          </form>
+          <p class="newsletter__status" id="newsletter-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <span class="sys sys--faint">1000 Voices &mdash; Humanity, Love and Beauty</span>
+        <button class="sys" type="button" data-restart>Watch the fire again</button>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="scripts/util.js"></script>
+<script src="scripts/audio.js"></script>
+<script src="scripts/scenes.js"></script>
+<script src="scripts/ember.js"></script>
+<script src="scripts/site.js"></script>
+<script src="scripts/sequence.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+/* ==========================================================================
+   The Main Site — everything after the sixth breath
+   Standard UI appears here for the first time: nav, footer, content.
+   Same palette, quieter register. The fire is behind us; now we can talk.
+   ========================================================================== */
+
+#site {
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-settle);
+}
+#site.is-revealed { opacity: 1; }
+
+/* --- Navigation ----------------------------------------------------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem var(--gut);
+  background: rgba(31, 21, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.nav__mark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav__mark .ember-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--flame);
+  box-shadow: 0 0 12px 2px rgba(232, 117, 43, 0.7);
+  animation: dot-pulse 4500ms var(--ease-wake) infinite;
+  flex: none;
+}
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.12); }
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+}
+.nav__links a {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--label);
+  text-decoration: none;
+  transition: color 200ms linear;
+}
+.nav__links a:hover { color: var(--text); }
+@media (max-width: 40rem) {
+  .nav__links a:not(.nav__cta) { display: none; }
+}
+.nav__cta {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.5rem 0.9rem;
+  color: var(--text) !important;
+}
+.nav__cta:hover { border-color: var(--amber); color: var(--gold) !important; }
+
+/* --- Section shell -------------------------------------------------------- */
+.section {
+  padding-block: clamp(4.5rem, 12vw, 9rem);
+  padding-inline: var(--gut);
+  border-top: 1px solid var(--line-soft);
+}
+.section:first-of-type { border-top: 0; }
+.section__inner { max-width: var(--site-max); margin-inline: auto; }
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: var(--measure-wide);
+  margin-bottom: clamp(2.2rem, 5vw, 3.5rem);
+}
+.section__head h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.025em;
+}
+.section__head h2 em { font-style: italic; color: var(--gold); }
+.section__rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, var(--ember), rgba(196, 71, 27, 0) 60%);
+}
+
+.prose {
+  max-width: var(--measure-wide);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+}
+.prose p { color: var(--dim); }
+.prose p strong { color: var(--text); font-weight: 400; }
+.prose p em { color: var(--text); }
+
+/* --- Reveal on scroll ----------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition:
+    opacity   900ms var(--ease-settle),
+    transform 900ms var(--ease-settle);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; transition-duration: 300ms; }
+}
+
+/* --- Introduction video --------------------------------------------------- */
+.intro-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.intro-video video { width: 100%; height: 100%; object-fit: cover; }
+
+.intro-video__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem;
+  background:
+    radial-gradient(60% 70% at 50% 60%, rgba(196, 71, 27, 0.14), transparent 72%),
+    var(--deep);
+}
+.intro-video__placeholder p { color: var(--dim); font-size: var(--step--1); max-width: 30ch; }
+
+.intro-video__sound {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  background: rgba(20, 13, 10, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.intro-video__sound:hover { border-color: var(--amber); }
+
+/* --- Method: the three moves --------------------------------------------- */
+.method {
+  display: grid;
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.method__item {
+  background: var(--ground);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.method__item h3 { font-size: var(--step-1); letter-spacing: -0.015em; }
+.method__item p { color: var(--dim); font-size: var(--step--1); line-height: 1.65; }
+/* These are a real sequence — listen, then make, then give — so they carry
+   ordinals. Nothing else on the site does. */
+.method__item .sys { color: var(--flame); }
+
+/* --- Voice Films ---------------------------------------------------------- */
+.films {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+.film {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+.film__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 78%, rgba(196, 71, 27, 0.16), transparent 70%),
+    var(--deep);
+  transition: border-color 300ms var(--ease-wake);
+}
+.film:hover .film__frame,
+.film:focus-visible .film__frame { border-color: rgba(242, 163, 60, 0.5); }
+.film__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 30% at 50% 82%, rgba(232, 117, 43, 0.22), transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-wake);
+}
+.film:hover .film__frame::after { opacity: 1; }
+
+.film__pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 1.2rem;
+}
+.film__meta { display: flex; flex-direction: column; gap: 0.35rem; }
+.film__name { font-size: var(--step-1); letter-spacing: -0.015em; }
+.film__where { color: var(--label); }
+
+.films-note {
+  margin-top: 2rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: var(--step--1);
+  max-width: var(--measure-wide);
+}
+
+/* --- Mission -------------------------------------------------------------- */
+.mission {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-items: start;
+}
+.pull {
+  border-left: 2px solid var(--ember);
+  padding-left: 1.5rem;
+  font-size: var(--step-2);
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+  color: var(--text);
+  font-style: italic;
+}
+
+/* --- People --------------------------------------------------------------- */
+.people {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+.person { display: flex; flex-direction: column; gap: 0.7rem; }
+.person__name { font-size: var(--step-1); letter-spacing: -0.015em; }
+.person__role { color: var(--flame); }
+.person p { color: var(--dim); font-size: var(--step--1); line-height: 1.65; }
+
+/* --- CTA footer ----------------------------------------------------------- */
+.cta {
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(4rem, 10vw, 7rem);
+  padding-inline: var(--gut);
+  background:
+    radial-gradient(80% 100% at 50% 100%, rgba(122, 46, 18, 0.28), transparent 68%),
+    var(--deep);
+}
+.cta__inner {
+  max-width: var(--site-max);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+.cta__lead h2 {
+  font-size: var(--step-4);
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+.cta__lead h2 em { font-style: italic; color: var(--gold); }
+
+.cta__grid {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.cta__block { display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; }
+.cta__block p { color: var(--dim); font-size: var(--step--1); line-height: 1.6; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 260ms var(--ease-wake), color 260ms var(--ease-wake),
+              background-color 260ms var(--ease-wake);
+}
+.btn:hover { border-color: var(--amber); color: var(--gold); background: rgba(242, 163, 60, 0.06); }
+.btn--solid {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bloom);
+}
+.btn--solid:hover { background: var(--flame); border-color: var(--flame); color: var(--deep); }
+
+.newsletter { display: flex; gap: 0.6rem; flex-wrap: wrap; width: 100%; }
+.newsletter input {
+  flex: 1 1 11rem;
+  min-width: 0;
+  padding: 0.8rem 0.95rem;
+  background: rgba(244, 235, 225, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.newsletter input::placeholder { color: var(--faint); }
+.newsletter input:focus { outline: none; border-color: var(--amber); }
+.newsletter__status { color: var(--label); font-size: var(--step--1); min-height: 1.2em; }
+
+.colophon {
+  max-width: var(--site-max);
+  margin: clamp(3rem, 7vw, 5rem) auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.colophon button.sys { pointer-events: auto; }
+.colophon button.sys:hover { color: var(--text); }
