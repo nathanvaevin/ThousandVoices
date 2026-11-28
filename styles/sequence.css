@@ -302,6 +302,14 @@
 }
 .hinge__instr.is-shown { opacity: 1; }
 
+/* A tried-to-scroll-past nudge: one soft lift and brighten, then rest. */
+.hinge__instr.is-nudged { animation: nudge 900ms var(--ease-settle); }
+@keyframes nudge {
+  0%   { transform: translateY(0);    filter: brightness(1); }
+  30%  { transform: translateY(-6px); filter: brightness(1.6); }
+  100% { transform: translateY(0);    filter: brightness(1); }
+}
+
 /* Space works as the hold too, but only say so where there is a keyboard. */
 .keys-only { display: none; }
 @media (pointer: fine) {
@@ -376,6 +384,7 @@
 @media (prefers-reduced-motion: reduce) {
   .drag-hint .hint-arrow,
   #breath-ring.is-breathing,
+  .hinge__instr.is-nudged,
   .sound-toggle.is-on .bars i { animation: none; }
   .word { transform: none; }
   .is-leaving .word,

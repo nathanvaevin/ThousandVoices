@@ -35,9 +35,18 @@
   var FLOOR     = 0.12;               /* it never returns to cold    */
   var LOCK      = 0.97;
 
+  /* A breath is a different gesture from a hold. Asking someone to keep
+     blowing for three seconds — and hard — feels silly. One short puff is
+     enough: once ~120ms of breath has been heard, the ember catches and
+     swells to ignition on its own. The breath lights it; the fire does the
+     rest. */
+  var BREATH_MS = 120;
+  var CAUGHT_MS = 1100;
+
   var el = {};
   var touched = false, releases = 0, nudged = false;
   var phaseT = 0, drive = 0, blowDrive = 0, holdDrive = 0;
+  var breathT = 0, caught = false;
   var onIgnite = null;
   var pointerStart = null;
 
@@ -48,9 +57,10 @@
     if (!mic.analyser) return 0;
     mic.analyser.getByteFrequencyData(mic.data);
     /* Blowing across a microphone is broadband low-frequency turbulence, not
-       a tone. Sum the bins under roughly 250 Hz. */
+       a tone. Sum the bins under roughly 500 Hz — phone mics roll off the
+       very bottom, so the band has to reach a little higher to hear them. */
     var nyquist = mic.ctx.sampleRate / 2;
-    var top = Math.max(4, Math.floor((250 / nyquist) * mic.data.length));
+    var top = Math.max(4, Math.floor((500 / nyquist) * mic.data.length));
     var sum = 0;
     for (var i = 1; i < top; i++) sum += mic.data[i];
     return sum / (top - 1) / 255;
@@ -176,18 +186,27 @@
 
     /* Resolve every input to one number before it reaches the integrator. */
     if (E.micOn && !mic.calibrating) {
+      /* A fixed margin over the room, not a multiple of it — a multiple
+         makes quiet rooms hair-trigger and loud ones need a shout. */
       var v = lowBandEnergy();
-      var over = (v - mic.floor * 1.7);
-      var span = Math.max(0.05, 0.30 - mic.floor);
-      blowDrive = TV.sat(over / span);
-      if (blowDrive < 0.06) blowDrive = 0;
+      var thresh = mic.floor + Math.max(0.035, mic.floor * 0.35);
+      blowDrive = TV.sat((v - thresh) / 0.12);
+      if (blowDrive < 0.08) blowDrive = 0;
+      /* Leaky, so a puff that wavers still counts but stray clicks don't
+         add up over time. */
+      if (blowDrive > 0) breathT += dt * 1000;
+      else breathT = Math.max(0, breathT - dt * 1000 * 0.5);
+      if (E.active && E.phase === "idle" && breathT >= BREATH_MS) caught = true;
     } else {
       blowDrive = 0;
     }
     drive = Math.max(holdDrive, blowDrive);
 
     if (E.active && E.phase === "idle") {
-      if (drive > 0) {
+      if (caught) {
+        E.charge += dt * 1000 / CAUGHT_MS;
+        touched = true;
+      } else if (drive > 0) {
         E.charge += (dt * 1000 / CHARGE_MS) * drive;
         touched = true;
       } else {
@@ -201,6 +220,7 @@
            the flame — and only then does it go. */
         E.phase = "catch";
         phaseT = 0;
+        caught = false; breathT = 0;
         E.holding = false; holdDrive = 0;
         TV.Scene.beginCatch();
         TV.Audio.holdBreath();
@@ -247,7 +267,7 @@
     /* The metronome locks tight the instant input is acknowledged — the
        visitor must never get zero feedback, even during the resistance beat
        when nothing else has started happening yet. */
-    if (E.charge > 0.004 || drive > 0) {
+    if (E.charge > 0.004 || drive > 0 || caught) {
       el.ring.classList.remove("is-breathing");
       var dilate = E.charge > 0.85 ? 1 + (E.charge - 0.85) * 14 : 1;
       el.ring.style.transform = "scale(" + dilate.toFixed(3) + ")";
@@ -339,6 +359,7 @@
   E.reset = function () {
     E.charge = 0; E.phase = "idle"; phaseT = 0;
     touched = false; releases = 0; nudged = false;
+    caught = false; breathT = 0;
     TV.Scene.charge = 0;
     TV.Scene.resetPhase();
     if (el.bloom) el.bloom.style.opacity = 0;

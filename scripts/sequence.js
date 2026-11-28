@@ -15,7 +15,7 @@
 (function (TV) {
   "use strict";
 
-  var S = { index: 0, locked: false, live: false };
+  var S = { index: 0, locked: false, live: false, ignited: false };
 
   var COUNT = 6;
   var HINGE = 3;                         /* Chapter 4, zero-indexed */
@@ -117,11 +117,12 @@
 
     if (isHinge) {
       TV.Ember.reset();
-      TV.Ember.activate(function () { go(HINGE + 1, true); });
-      later(function () {
-        TV.$("#breath-ring").classList.add("is-shown", "is-breathing");
-        TV.$("#hinge-instr").classList.add("is-shown");
-      }, textDelay + 2600);
+      TV.Ember.activate(function () { S.ignited = true; go(HINGE + 1, true); });
+      /* Unlike every other chapter, the instruction arrives with the ember,
+         not after the reading. This chapter is a gate — leaving the visitor
+         without the way through, even for a couple of seconds, reads as a
+         dead end. */
+      later(showHinge, immediate ? 60 : textDelay + 600);
       TV.$("#hinge").classList.add("is-live");
     } else {
       TV.Ember.deactivate();
@@ -134,6 +135,21 @@
     if (index === 0) later(function () { soundBtn.classList.add("is-shown"); }, 4200);
   }
 
+  function showHinge() {
+    TV.$("#breath-ring").classList.add("is-shown", "is-breathing");
+    TV.$("#hinge-instr").classList.add("is-shown");
+  }
+
+  /* Someone tried to move on without blowing. Don't move, don't scold —
+     just make sure the way through is visible and draw the eye to it. */
+  function nudgeHinge() {
+    showHinge();
+    var instr = TV.$("#hinge-instr");
+    instr.classList.remove("is-nudged");
+    void instr.offsetWidth;
+    instr.classList.add("is-nudged");
+  }
+
   /* ---------------------------------------------------------------------- */
   /* Navigation                                                              */
   /* ---------------------------------------------------------------------- */
@@ -144,6 +160,14 @@
 
     if (index >= COUNT) { finish(); return; }
     if (index === S.index) return;
+
+    /* The ember is a gate, not a suggestion. Nobody goes past Chapter 4 until
+       they have brought the fire back — once they have, it stays open, so
+       revisiting the chapter doesn't make them earn it twice. */
+    if (S.index === HINGE && index > HINGE && !fromIgnition && !S.ignited) {
+      nudgeHinge();
+      return;
+    }
 
     /* Nothing interrupts a held breath. */
     if (TV.Ember.holding && !fromIgnition) return;
@@ -303,6 +327,7 @@
     document.body.classList.add("is-sequence");
     window.scrollTo(0, 0);
     S.index = 0; pos = 0; from = 0; to = 0;
+    S.ignited = false;
     animating = false; S.locked = false; S.live = true;
     TV.Scene.setPosition(0);
     applyGrade(0);
