@@ -328,6 +328,10 @@
         method: "POST",
         headers: Object.assign({ "Content-Type": "application/json" }, headers),
         body: JSON.stringify(payload),
+        /* FormSubmit activates a form per referring address. Always send the
+           bare site address, so every guest counts as the same form however
+           they arrived (/fire, /fire/, with a tracking suffix…). */
+        referrerPolicy: "origin",
         signal: ctl ? ctl.signal : undefined
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
