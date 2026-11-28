@@ -358,7 +358,14 @@
     /* It answers 200 even when it has not delivered — for instance before the
        address has been activated — so read what it actually says. */
     const out = await res.json().catch(() => ({}));
-    if (String(out.success) !== "true") throw new Error(out.message || "Not delivered");
+    if (String(out.success) !== "true") {
+      const err = new Error(out.message || "Not delivered");
+      /* Before the address is activated, every attempt makes FormSubmit send
+         a NEW activation email and cancels the link in the last one. So this
+         failure must never be retried automatically. */
+      err.noRetry = /activat/i.test(out.message || "");
+      throw err;
+    }
   }
 
   async function send(guest) {
@@ -368,7 +375,11 @@
     /* With nowhere to save to, fail rather than report a success that kept nothing. */
     if (!stores.length) throw new Error("No store is configured");
     const results = await Promise.allSettled(stores);
-    if (!results.some((r) => r.status === "fulfilled")) throw results[0].reason;
+    if (!results.some((r) => r.status === "fulfilled")) {
+      const err = results[0].reason || new Error("Not saved");
+      err.noRetry = results.some((r) => r.reason && r.reason.noRetry);
+      throw err;
+    }
   }
 
   form.addEventListener("submit", async (e) => {
@@ -397,7 +408,11 @@
 
     try {
       try { await send(guest); }
-      catch (first) { await new Promise((r) => setTimeout(r, 1200)); await send(guest); }
+      catch (first) {
+        if (first.noRetry) throw first;
+        await new Promise((r) => setTimeout(r, 1200));
+        await send(guest);
+      }
       store.del(PENDING);
       store.set("imago-fire-connected", "1");
       closeLayer(sheet);
@@ -410,7 +425,7 @@
       store.set(PENDING, JSON.stringify(guest));
       closeLayer(sheet);
       openCard(false);
-      keepTrying();
+      if (!err.noRetry) keepTrying();
     } finally {
       busy = false;
       submitBtn.disabled = false;
