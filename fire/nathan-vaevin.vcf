@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Vaevin;Nathan;;;
+FN:Nathan Vaevin
+ORG:Imago Solis
+TITLE:Founder
+TEL;TYPE=CELL,VOICE:+31645444951
+EMAIL;TYPE=INTERNET,WORK:nathanvaevin@gmail.com
+URL:https://imagosolis.com
+NOTE:Imago Solis. The experience of a human. Come sit around the fire.
+END:VCARD

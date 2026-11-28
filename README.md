@@ -1,10 +1,16 @@
 # 1000 Voices — Landing Page
 
+> **While it is unfinished, this site is not the home page.** `index.html` is a
+> one-screen Imago Solis holding page; the 1000 Voices site described below
+> lives, unlisted, at `thousand-voices.html`. To launch it, swap the two back.
+> The gala invitation, guest book and QR page are documented in
+> [fire/README.md](fire/README.md).
+
 A creation myth in six breaths, followed by the main site. Vanilla HTML, CSS
 and JavaScript — no build step, no dependencies, no framework.
 
 ```
-open index.html          # works straight off the filesystem
+open thousand-voices.html   # works straight off the filesystem
 python3 -m http.server   # or serve it, if you want the microphone to work
 ```
 
@@ -162,12 +168,21 @@ without touching anything below the input layer.
   over-exposure. The bloom **is** the transition and must never read as a cut.
 - On mobile the hold is accepted anywhere in the lower 60% of the screen,
   because a thumb on the ember covers the thing you are asking them to watch.
+- **It is a gate.** Scrolling, swiping or arrowing forward from Chapter 4 does
+  nothing until the ember has ignited; the attempt just lifts and brightens
+  the instructions. Once ignited, it stays open for the rest of the visit.
+  The skip link and End key still bypass it, for accessibility.
+- Its instructions are the one exception to the +2600ms rule: they arrive
+  with the ember (~600ms after the words start), because a gate without a
+  visible way through reads as a dead end.
 
 **The microphone** is a progressive enhancement, offered as one small optional
 line. It requests audio with `echoCancellation`, `noiseSuppression` and
 `autoGainControl` all **off** — browsers treat a blow as noise and will
 otherwise remove the entire interaction — then calibrates against the room for
-900ms before trusting anything it hears. If permission is refused or the room
+900ms before trusting anything it hears. A blow is not a hold: about **120ms** of breath
+above the room is enough to *catch* the ember, which then swells to ignition
+on its own over ~1.1s. One short puff, not a three-second gale. If permission is refused or the room
 is loud, the hold silently remains the whole interaction. There is no second
 ask.
 

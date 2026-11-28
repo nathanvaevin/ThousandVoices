@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imago Solis — scan to join</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0706">
+<link rel="icon" href="../fire/assets/icon-180.png">
+<link rel="apple-touch-icon" href="../fire/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap">
+<style>
+  /* The host's page: hold this up, or put it on a screen, and let people scan.
+     Linked from nowhere. The code itself only leads to the public invitation. */
+  :root { --deep: #0B0706; --text: #F4EBE1; --dim: #BBAA9B; --label: #A08B7C; --amber: #F2A33C; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(70% 45% at 50% 46%, rgba(232, 117, 43, 0.22), rgba(196, 71, 27, 0.06) 60%, transparent 80%),
+      var(--deep);
+    color: var(--text);
+    font-family: "Newsreader", Palatino, Georgia, serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .show {
+    min-height: 100%;
+    padding: calc(env(safe-area-inset-top) + 3.5vh) 1.5rem calc(env(safe-area-inset-bottom) + 5.5rem);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .mark { position: relative; height: min(11vh, 5.2rem); aspect-ratio: 824 / 1534; }
+  .mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  h1 {
+    margin: 1.1rem 0 0;
+    font-weight: 300;
+    font-size: clamp(1.7rem, 7.4vw, 2.8rem);
+    line-height: 1.08; letter-spacing: -0.01em;
+  }
+  .qr {
+    margin-top: clamp(1.2rem, 3.5vh, 2.2rem);
+    width: min(80vw, 50vh, 30rem);
+    padding: 4%;
+    background: #fff;
+    border-radius: 6%;
+    box-shadow: 0 0 0 1px rgba(255, 208, 138, 0.35), 0 18px 80px rgba(232, 117, 43, 0.4);
+    line-height: 0;
+  }
+  .qr img { width: 100%; height: auto; display: block; }
+  .cap {
+    margin: clamp(1.1rem, 3vh, 1.8rem) 0 0;
+    font-style: italic; font-size: 1.15rem; color: var(--dim);
+  }
+  .url {
+    margin: 0.45rem 0 0;
+    font-family: "Jost", "Avenir Next", Avenir, sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--label);
+  }
+  .controls {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    padding: 0.9rem 1rem calc(env(safe-area-inset-bottom) + 0.9rem);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem;
+    background: linear-gradient(transparent, rgba(11, 7, 6, 0.9) 45%);
+    font-family: "Jost", "Avenir Next", Avenir, sans-serif;
+    font-size: 0.9rem;
+    transition: opacity 300ms;
+  }
+  .controls a, .controls button { color: var(--amber); text-decoration: none; padding: 0.4rem 0.1rem; }
+  .controls small { flex-basis: 100%; text-align: center; color: var(--label); font-size: 0.75rem; }
+  /* Tap the code to clear everything but the invitation — and tap again to bring it back. */
+  body.is-clean .controls { opacity: 0; pointer-events: none; }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .controls, .mark { display: none; }
+    .qr { box-shadow: none; width: 12cm; }
+    .cap, .url { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<main class="show">
+  <div class="mark" aria-hidden="true">
+    <img src="../fire/assets/logo-arch.webp" alt="">
+    <img src="../fire/assets/logo-figure.webp" alt="">
+    <img src="../fire/assets/logo-flame.webp" alt="">
+  </div>
+  <h1>Come sit around the fire.</h1>
+  <button class="qr" type="button" id="qr" aria-label="QR code for imagosolis.com/fire. Tap to hide or show the controls.">
+    <img src="../fire/qr/imagosolis-fire-qr.svg" alt="">
+  </button>
+  <p class="cap">Scan with your camera</p>
+  <p class="url">imagosolis.com/fire</p>
+</main>
+
+<footer class="controls">
+  <button type="button" id="share">Share the link</button>
+  <a href="../fire/qr/imagosolis-fire-qr.png" download="imago-solis-fire-qr.png">Save QR image</a>
+  <button type="button" id="print">Print</button>
+  <a href="../fire/">Open the invitation</a>
+  <a href="../crm/">Guests</a>
+  <small>Tap the code to hide these. Turn your screen brightness up.</small>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const FIRE = "https://imagosolis.com/fire";
+
+  document.getElementById("qr").addEventListener("click", () => document.body.classList.toggle("is-clean"));
+  document.getElementById("print").addEventListener("click", () => window.print());
+  document.getElementById("share").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    try {
+      if (navigator.share) { await navigator.share({ title: "Imago Solis", text: "Come sit around the fire.", url: FIRE }); return; }
+      await navigator.clipboard.writeText(FIRE);
+      btn.textContent = "Link copied";
+      setTimeout(() => { btn.textContent = "Share the link"; }, 2000);
+    } catch (err) { /* they closed the share sheet */ }
+  });
+
+  /* Keep the screen awake while the code is being shown. */
+  let lock = null;
+  async function stayAwake() {
+    try { if ("wakeLock" in navigator && !document.hidden) lock = await navigator.wakeLock.request("screen"); } catch (err) {}
+  }
+  document.addEventListener("visibilitychange", stayAwake);
+  stayAwake();
+})();
+</script>
+</body>
+</html>

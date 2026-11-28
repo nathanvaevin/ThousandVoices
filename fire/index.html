@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imago Solis — Come sit around the fire</title>
+<meta name="description" content="Imago Solis. The experience of a human. Come sit around the fire.">
+<meta name="theme-color" content="#0B0706">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Imago Solis — Come sit around the fire">
+<meta property="og:description" content="The experience of a human.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+<link rel="preload" as="image" href="assets/logo-arch.webp">
+<link rel="preload" as="image" href="assets/fire.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;1,300&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Playfair+Display:wght@400;500&display=swap">
+<link rel="stylesheet" href="fire.css">
+</head>
+
+<body data-ch="1">
+
+<!-- ======================================================================
+     The stage. One fire, fixed behind everything. The chapters scroll over
+     it; the camera only ever moves closer.
+     ====================================================================== -->
+<div class="stage" aria-hidden="true">
+  <div class="fire" id="fire">
+    <img id="fire-img" src="assets/fire.jpg" alt="" width="952" height="607" decoding="async">
+    <canvas id="fire-warp" width="352" height="440"></canvas>
+    <div class="fire__glow" id="fire-glow"></div>
+  </div>
+  <div class="stage__halo"></div>
+  <div class="stage__scrim"></div>
+  <canvas id="sparks"></canvas>
+  <div class="stage__grain"></div>
+</div>
+
+<main class="chapters" id="chapters">
+
+  <!-- 1 — The introduction -->
+  <section class="chapter chapter--intro" id="ch1" data-ch="1" aria-label="Imago Solis">
+    <div class="chapter__inner">
+      <div class="lockup">
+        <div class="logo" id="logo" role="img" aria-label="Imago Solis">
+          <img class="logo__arch"   src="assets/logo-arch.webp"   alt="" width="824" height="1534">
+          <img class="logo__figure" src="assets/logo-figure.webp" alt="" width="824" height="1534">
+          <img class="logo__flame"  src="assets/logo-flame.webp"  alt="" width="824" height="1534">
+          <img class="logo__dot"    src="assets/logo-figure.webp" alt="" width="824" height="1534">
+        </div>
+        <h1 class="wordmark rise" id="wordmark">Imago Solis</h1>
+        <p class="tagline" id="tagline" data-type>The Experience of a Human</p>
+        <span class="lockup__rule" id="rule"></span>
+      </div>
+    </div>
+    <button class="afford" type="button" data-next="ch2" aria-label="Continue">
+      <span class="sys">Scroll</span><i></i>
+    </button>
+  </section>
+
+  <!-- 2 — The invitation -->
+  <section class="chapter chapter--invite" id="ch2" data-ch="2" aria-label="The invitation">
+    <div class="chapter__inner">
+      <div class="copy copy--top">
+        <h2 class="headline" id="h-invite" data-type>Come sit around the fire.</h2>
+        <p class="lede rise" id="lede-invite">
+          Some stories are worth sharing.<br>
+          Some conversations are worth continuing.
+        </p>
+      </div>
+      <p class="whisper rise" id="whisper-invite">Stay a while, and let us tell you what Imago&nbsp;Solis is becoming.</p>
+    </div>
+    <button class="afford" type="button" data-next="ch3" aria-label="Continue">
+      <span class="sys">Scroll</span><i></i>
+    </button>
+  </section>
+
+  <!-- 3 — The contact exchange -->
+  <section class="chapter chapter--connect" id="ch3" data-ch="3" aria-label="Stay connected">
+    <div class="chapter__inner">
+      <div class="copy copy--top">
+        <h2 class="headline" id="h-connect" data-type>Until we meet around the fire again.</h2>
+        <p class="lede rise" id="lede-connect">Let&rsquo;s keep the conversation going.</p>
+      </div>
+      <div class="cta rise" id="cta">
+        <button class="btn" type="button" id="open-sheet">Let&rsquo;s stay connected.</button>
+        <button class="quiet" type="button" id="open-card">or simply take our card</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================================================================
+     The exchange. Three fields, one of them optional.
+     Stored in Supabase — see fire/README.md for the setup.
+     ====================================================================== -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <button class="sheet__close" type="button" id="close-sheet" aria-label="Close">&times;</button>
+  <div class="sheet__inner">
+    <h2 class="sheet__title" id="sheet-title">Let&rsquo;s stay connected.</h2>
+    <p class="sheet__lede">Leave your details, and take ours with you.</p>
+
+    <form id="guest-form" name="fire-guests" novalidate>
+      <input type="hidden" name="event" value="Gala — 28 November 2026">
+      <p class="hp" aria-hidden="true">
+        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <label class="field">
+        <span class="sys">Name</span>
+        <input type="text" name="name" id="f-name" autocomplete="name" autocapitalize="words"
+               autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+      </label>
+      <label class="field">
+        <span class="sys">Email</span>
+        <input type="email" name="email" id="f-email" autocomplete="email" inputmode="email"
+               autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+      </label>
+      <label class="field">
+        <span class="sys">Phone <em>optional</em></span>
+        <input type="tel" name="phone" id="f-phone" autocomplete="tel" inputmode="tel" enterkeyhint="send">
+      </label>
+
+      <p class="form__error" id="form-error" role="alert" hidden></p>
+
+      <button class="btn btn--wide" type="submit" id="submit">Exchange details</button>
+      <p class="form__note">Tomorrow you&rsquo;ll receive one personal invitation from us. Nothing more, unless you&rsquo;d like it.</p>
+      <button class="quiet" type="button" id="card-anyway" hidden>Take our card anyway</button>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================
+     The card. A physical object brought across.
+     ====================================================================== -->
+<div class="card-scene" id="card-scene" role="dialog" aria-modal="true" aria-labelledby="h-thanks" hidden>
+  <div class="card-scene__inner">
+
+    <div class="logo logo--fast card-scene__logo" id="card-logo" role="img" aria-label="Imago Solis">
+      <img class="logo__arch"   src="assets/logo-arch.webp"   alt="">
+      <img class="logo__figure" src="assets/logo-figure.webp" alt="">
+      <img class="logo__flame"  src="assets/logo-flame.webp"  alt="">
+      <img class="logo__dot"    src="assets/logo-figure.webp" alt="">
+    </div>
+
+    <h2 class="headline headline--small" id="h-thanks" data-type>Until next time, around the fire.</h2>
+    <p class="lede rise" id="lede-thanks">Thank you for being part of the beginning.</p>
+
+    <div class="card-stage rise" id="card-stage">
+      <div class="card-tilt">
+        <div class="card" id="card" role="button" tabindex="0" aria-pressed="false"
+             aria-label="Nathan Vaevin's business card. Activate to turn it over.">
+
+          <!-- Front: the glow and the blind-embossed mark -->
+          <div class="card__face card__face--front">
+            <div class="emboss emboss--lo"></div>
+            <div class="emboss emboss--hi"></div>
+            <div class="emboss emboss--top"></div>
+          </div>
+
+          <!-- Back: the details -->
+          <div class="card__face card__face--back">
+            <div class="card__id">
+              <span class="card__name">Nathan Vaevin</span>
+              <span class="card__role">Founder</span>
+            </div>
+            <div class="card__contact">
+              <div class="card__lines">
+                <span>+31 6 45 44 49 51</span>
+                <span>nathanvaevin@gmail.com</span>
+                <span>www.imagosolis.com</span>
+              </div>
+              <img class="card__qr" src="assets/qr.svg" alt="" width="64" height="64">
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="card-shadow"></div>
+    </div>
+
+    <div class="card-actions rise" id="card-actions">
+      <a class="btn btn--wide" id="save-contact" href="nathan-vaevin.vcf" type="text/vcard">Save contact</a>
+      <span class="sys sys--faint">Tap the card to turn it</span>
+    </div>
+
+    <div class="promise rise" id="promise">
+      <span class="promise__rule"></span>
+      <h3 class="promise__title">The conversation doesn&rsquo;t end here.</h3>
+      <p>Tomorrow, Sunday, you&rsquo;ll receive a personal invitation from us to explore Imago&nbsp;Solis, discover what we&rsquo;ve been creating, and get a closer look at the stories and experiences we want to share.</p>
+      <p>For now, enjoy the evening. We&rsquo;ll meet again around the fire.</p>
+    </div>
+
+    <button class="quiet card-scene__back rise" type="button" id="close-card">Return to the fire</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="fire.js"></script>
+</body>
+</html>

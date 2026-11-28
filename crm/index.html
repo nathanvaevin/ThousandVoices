@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guests — Imago Solis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0706">
+<link rel="icon" href="../fire/assets/icon-180.png">
+<link rel="apple-touch-icon" href="../fire/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<link rel="stylesheet" href="crm.css">
+</head>
+<body>
+
+<!-- Shown when config.js has no Supabase details yet -->
+<main class="gate" id="setup" hidden>
+  <img class="gate__mark" src="../fire/assets/icon-180.png" alt="" width="72" height="72">
+  <h1>Not connected yet</h1>
+  <p id="setup-msg">Add your Supabase project URL and anon key to <code>fire/config.js</code>, then reload. The steps are in <code>fire/README.md</code>.</p>
+</main>
+
+<!-- Sign in -->
+<main class="gate" id="login" hidden>
+  <img class="gate__mark" src="../fire/assets/icon-180.png" alt="" width="72" height="72">
+  <h1>Around the fire</h1>
+  <p>The guests of Imago Solis.</p>
+  <form id="login-form">
+    <label class="field"><span>Email</span>
+      <input type="email" id="l-email" autocomplete="username" inputmode="email" autocapitalize="off" required>
+    </label>
+    <label class="field"><span>Password</span>
+      <input type="password" id="l-pass" autocomplete="current-password" required>
+    </label>
+    <p class="error" id="login-error" role="alert" hidden></p>
+    <button class="btn" type="submit" id="login-btn">Sign in</button>
+  </form>
+</main>
+
+<!-- The CRM -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top__title">
+      <h1>Around the fire</h1>
+      <p id="updated">Guests of Imago Solis</p>
+    </div>
+    <div class="top__actions">
+      <button class="icon" type="button" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
+      <button class="link" type="button" id="signout">Sign out</button>
+    </div>
+  </header>
+
+  <p class="banner" id="banner" hidden></p>
+
+  <section class="stats" aria-label="Summary">
+    <div><strong id="s-total">0</strong><span>Guests</span></div>
+    <div><strong id="s-new">0</strong><span>To invite</span></div>
+    <div><strong id="s-invited">0</strong><span>Invited</span></div>
+    <div><strong id="s-replied">0</strong><span>Replied</span></div>
+  </section>
+
+  <div class="tools">
+    <input class="search" type="search" id="search" placeholder="Search name, email, phone, notes" autocomplete="off">
+    <div class="chips" id="chips" role="tablist">
+      <button type="button" class="chip is-on" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="new">To invite</button>
+      <button type="button" class="chip" data-filter="invited">Invited</button>
+      <button type="button" class="chip" data-filter="replied">Replied</button>
+      <button type="button" class="chip" data-filter="archived">Archived</button>
+    </div>
+    <div class="bulk">
+      <button type="button" class="link" id="copy-emails">Copy emails</button>
+      <button type="button" class="link" id="export">Export CSV</button>
+      <button type="button" class="link" id="add">Add guest</button>
+    </div>
+  </div>
+
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty" hidden></p>
+</div>
+
+<!-- Add a guest by hand -->
+<dialog class="dialog" id="add-dialog">
+  <form method="dialog" id="add-form">
+    <h2>Add a guest</h2>
+    <label class="field"><span>Name</span><input type="text" id="a-name" required autocomplete="off"></label>
+    <label class="field"><span>Email</span><input type="email" id="a-email" required autocomplete="off" autocapitalize="off"></label>
+    <label class="field"><span>Phone</span><input type="tel" id="a-phone" autocomplete="off"></label>
+    <label class="field"><span>Notes</span><textarea id="a-notes" rows="2"></textarea></label>
+    <p class="error" id="add-error" role="alert" hidden></p>
+    <div class="dialog__actions">
+      <button class="link" type="button" id="add-cancel">Cancel</button>
+      <button class="btn" type="submit" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../fire/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="crm.js"></script>
+</body>
+</html>
