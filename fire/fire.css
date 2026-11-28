@@ -189,6 +189,8 @@ body.is-over .chapters { overflow: hidden; }
   text-shadow: 0 1px 30px rgba(11, 7, 6, 0.6);
 }
 .headline--small { font-size: clamp(1.75rem, 7.6vw, 2.6rem); max-width: 13ch; }
+/* A full sentence rather than a line — set smaller so it stays above the flame. */
+.headline--long  { font-size: clamp(1.85rem, 8vw, 3rem); max-width: 14ch; line-height: 1.08; }
 .lede {
   margin-top: 1.25rem;
   font-style: italic;
