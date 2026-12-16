@@ -310,14 +310,15 @@
   /* Where a guest is saved. Two stores, used together when both are set up
      in config.js, and a guest counts as saved when either one accepts them:
 
-       Supabase  — the `fire_guests` table, which feeds the guest book (/crm).
-                   The key in config.js is the public one: row-level security
-                   lets it add a guest and nothing else.
+       Supabase  — the `leave_details` function, which feeds the guest book.
+                   The key in config.js is the public one: calling this
+                   function is the only thing it can do, and it answers
+                   nothing back.
        Inbox     — each guest is emailed to `relayEmail` through FormSubmit.
                    No account, no database; the guest's own address is the
                    reply-to, so answering the email answers them. */
   const cfg = window.IMAGO_CONFIG || {};
-  const hasSupabase = /^https:\/\/.+/.test(cfg.supabaseUrl || "") && (cfg.supabaseAnonKey || "").length > 20;
+  const hasSupabase = /^https?:\/\/.+/.test(cfg.supabaseUrl || "") && (cfg.supabaseAnonKey || "").length > 20;
   const hasRelay = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cfg.relayEmail || "");
 
   async function post(url, headers, payload) {
@@ -342,11 +343,15 @@
   }
 
   function toSupabase(guest) {
-    return post(cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/fire_guests", {
-      "apikey": cfg.supabaseAnonKey,
-      "Authorization": "Bearer " + cfg.supabaseAnonKey,
-      "Prefer": "return=minimal"
-    }, guest);
+    return post(cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/leave_details", {
+      "apikey": cfg.supabaseAnonKey
+    }, {
+      guest_name: guest.name,
+      guest_email: guest.email,
+      guest_phone: guest.phone,
+      source: guest.event,
+      wants_invitation: guest.sunday_invitation
+    });
   }
 
   async function toInbox(guest) {
