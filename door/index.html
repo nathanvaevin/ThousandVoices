@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imago Solis</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0706">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Imago Solis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Only our own code runs here, and it can only talk to our own database. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; connect-src 'self' https://dkdbyqddwmpsepiwtbyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../fire/assets/icon-180.png">
+<link rel="apple-touch-icon" href="../fire/assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap">
+<link rel="stylesheet" href="door.css">
+</head>
+<body>
+
+<main class="door" id="door" hidden>
+  <div class="door__mark" aria-hidden="true">
+    <img src="../fire/assets/logo-arch.webp" alt="" width="824" height="1534">
+    <img src="../fire/assets/logo-figure.webp" alt="" width="824" height="1534">
+    <img class="door__flame" src="../fire/assets/logo-flame.webp" alt="" width="824" height="1534">
+  </div>
+  <h1>Imago Solis</h1>
+  <p id="door-line" role="status"></p>
+  <button class="door__btn" type="button" id="door-in" hidden>Continue with Google</button>
+  <button class="door__quiet" type="button" id="door-out" hidden>Use another account</button>
+</main>
+
+<div id="room" hidden></div>
+
+<script src="../fire/config.js"></script>
+<script src="door.js"></script>
+</body>
+</html>
