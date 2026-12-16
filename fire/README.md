@@ -7,51 +7,39 @@ that support it. None of it touches the main landing page.
 | --- | --- | --- |
 | `imagosolis.com/fire` | the invitation | guests |
 | `imagosolis.com/hearth-7q4m` | the QR code, full screen | you — hold it up or put it on a screen |
-| `imagosolis.com/crm` | the guest book | you — behind a sign-in |
+| `imagosolis.com/door` | the guest book and everything private | you — behind Google sign-in |
+| `imagosolis.com/crm` | leads to the door | you |
 
 The site is hosted on GitHub Pages, which only serves files. Guest details are
 therefore stored in **Supabase**; there is no other backend.
 
-## Connecting Supabase — do this before the gala
+## Where guests are kept
 
-Nothing is saved until all four steps are done.
+Two places, and a guest counts as saved when either accepts them:
 
-1. **Create the tables.** Supabase → SQL Editor → paste the whole of
-   [`supabase.sql`](supabase.sql) → Run.
-2. **Create your sign-in.** Supabase → Authentication → Users → Add user.
-   Use your own email, a strong password, and tick *Auto Confirm User*.
-3. **Make that account an admin.** Back in the SQL Editor, run the three lines
-   at the bottom of `supabase.sql` with your email in place of `YOUR-EMAIL`.
-4. **Tell the site where the project is.** Supabase → Project Settings → API.
-   Copy the **Project URL** and the **anon / publishable** key into
-   [`config.js`](config.js), then commit and push.
+- **Supabase**, once the publishable key is in [`config.js`](config.js). The
+  form calls one database function, `leave_details`, which adds the guest and
+  answers nothing back.
+- **Your inbox**, through FormSubmit, to the address in `config.js`.
 
-Then test it for real: open `/fire` on your phone, submit your own details,
-and check that you appear in `/crm`. **Until you have seen your own test entry
-arrive, assume nothing is being saved.**
+The database rules, the guest book itself and the setup steps live in a
+separate, private repository. This one is public, so nothing private belongs
+in it: no database rules, no screens, no keys.
 
 ### Why the key can be public
 
-`config.js` is published with the site, and this repository is public. That is
-fine for the anon / publishable key — it is designed to sit in a web page. The
-database rules in `supabase.sql` limit it to exactly one thing: adding a guest.
-It cannot read, change or delete a single row. Reading requires your sign-in
-**and** your account being in the `fire_admins` table.
+The publishable key is designed to sit in a web page. Without a sign-in, all
+it can do is leave a guest's details. It cannot read, change or delete a
+single row.
 
-Never put the `service_role` / secret key in this repository. It bypasses
-every rule.
+Never put the `sb_secret_` / `service_role` key in this repository. It
+bypasses every rule.
 
-## The guest book — `/crm`
+## The door — `/door`
 
-- New guests appear on their own every 20 seconds while the page is open.
-- Tap a guest for their details, **Write invitation** (opens your mail app with
-  the greeting started), **Mark invited**, WhatsApp, Call, a status and notes.
-- **Copy emails** and **Export CSV** act on whatever the current filter and
-  search are showing — so "To invite" + Copy emails gives you Sunday's list.
-- **Add guest** is for people you met who never scanned the code.
-
-Sunday's invitation is sent from your own mail app; the CRM tracks who has had
-one, it does not send email itself.
+A mark and a Google button. After signing in it asks the server for what is
+inside. The server answers only one account; everyone else is told the door is
+not theirs to open, and receives nothing.
 
 ## The QR page — `/hearth-7q4m`
 
@@ -80,11 +68,11 @@ the visible card in `index.html` (`.card__face--back`). Keep the two in step.
 | --- | --- |
 | `index.html`, `fire.css`, `fire.js` | the invitation |
 | `config.js` | the Supabase project URL and public key |
-| `supabase.sql` | tables and access rules — run once in Supabase |
 | `assets/logo-*.webp` | the logo, separated into arch / figure / flame layers |
 | `assets/fire.jpg` | the fire photograph |
 | `qr/` | print-ready QR codes |
-| `../crm/` | the guest book |
+| `../door/` | the sign-in page |
+| `../crm/` | sends you on to the door |
 | `../hearth-7q4m/` | the QR page |
 
 The fire is the supplied photograph. The flame region is redrawn each frame
