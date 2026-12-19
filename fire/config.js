@@ -20,5 +20,5 @@ window.IMAGO_CONFIG = {
   /* Where guests are kept, and what the door (/door) talks to. Until the key
      is filled in, guests are still emailed but not stored. */
   supabaseUrl: "https://dkdbyqddwmpsepiwtbyq.supabase.co",
-  supabaseAnonKey: ""     // the publishable key, starts with sb_publishable_
+  supabaseAnonKey: "sb_publishable_OKLRHFWeyASRD9ZErMkPYg_PfezcQ7b"     // the publishable key, starts with sb_publishable_
 };
