@@ -81,3 +81,11 @@ it moves without ever looping. The source image is 952px wide; a larger
 original would sharpen it noticeably on big phones. Replace `assets/fire.jpg`
 with one of the **same framing and proportions** and nothing else needs to
 change.
+
+## The card as a picture
+
+Under "Save contact" a guest can keep the card as a moving picture
+(`assets/card.gif`): two seconds of the front with the flame alive in the
+mark, a turn, two seconds of the details, a turn back. On a phone the share
+sheet opens with "Save Image", elsewhere it downloads. The picture is made
+from the real card on the page, so make it again when the details change.

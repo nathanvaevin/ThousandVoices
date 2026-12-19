@@ -497,12 +497,31 @@
     show("#card-stage");
     await wait(500);
     show("#card-actions");
+    readyCardPicture();
     await wait(1100);
     flip(true);                              /* show them it turns */
     await wait(500);
     show("#promise");
     show("#close-card");
   }
+
+  /* The card as a moving picture, for their gallery. On a phone the share
+     sheet offers "Save Image", which only opens straight from a tap, so the
+     picture is fetched as soon as the card is shown. Anywhere else, and
+     until it has arrived, the link simply downloads it. */
+  const saveCard = $("#save-card");
+  let cardPicture = null;
+  function readyCardPicture() {
+    if (cardPicture || !navigator.canShare || !window.matchMedia("(pointer: coarse)").matches) return;
+    fetch(saveCard.href).then((r) => r.ok ? r.blob() : null).then((blob) => {
+      if (blob) cardPicture = new File([blob], saveCard.getAttribute("download"), { type: "image/gif" });
+    }).catch(() => {});
+  }
+  saveCard.addEventListener("click", (e) => {
+    if (!cardPicture || !navigator.canShare({ files: [cardPicture] })) return;
+    e.preventDefault();
+    navigator.share({ files: [cardPicture] }).catch(() => {});
+  });
 
   /* Tap, key, or a sideways swipe — all of them turn the card. */
   let down = null, swiped = false;
