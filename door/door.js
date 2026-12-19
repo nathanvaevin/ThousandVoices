@@ -118,6 +118,7 @@
       catch (e) { failed(e); throw e; }
     },
     reflect: (from) => ask("/functions/v1/door", { method: "POST", body: JSON.stringify({ reflect: from }) }),
+    server: (body) => ask("/functions/v1/door", { method: "POST", body: JSON.stringify(body) }),
     signOut: async () => {
       const token = session && session.access;
       forget();
